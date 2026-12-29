@@ -1,0 +1,2838 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>درباره ما | آیرا استایل</title>
+    <meta name="description" content="داستان آیرا استایل؛ فلسفه طراحی، اصالت پارچه و تجربه خرید ساده‌تر در خانه مد و پوشاک لوکس." />
+    <meta property="og:title" content="درباره ما | آیرا استایل" />
+    <meta property="og:description" content="داستان آیرا استایل؛ فلسفه طراحی، اصالت پارچه و تجربه خرید ساده‌تر." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232023a5'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='sans-serif' font-size='32' font-weight='800'%3Eآ%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+/* ==========================================================================
+   آیرا استایل (Ayra Style) — Pure Static RTL Design System
+   Faithfully reproducing all Stitch design tokens, glass effects, animations
+   and responsive layouts with zero build steps or framework dependencies.
+   ========================================================================== */
+
+:root {
+  /* Color Palette (exact Stitch tokens) */
+  --color-on-primary: #ffffff;
+  --color-on-secondary: #ffffff;
+  --color-primary: #040088;
+  --color-primary-container: #2023a5;
+  --color-primary-fixed: #e1e0ff;
+  --color-on-primary-fixed: #02006d;
+  --color-primary-fixed-dim: #bfc1ff;
+  --color-secondary: #1c4fd6;
+  --color-secondary-container: #3f6af0;
+  --color-secondary-fixed: #dce1ff;
+  --color-surface: #fbf9f9;
+  --color-surface-dim: #dbdad9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f5f3f3;
+  --color-surface-container: #efeded;
+  --color-surface-container-high: #e9e8e7;
+  --color-surface-container-highest: #e3e2e2;
+  --color-surface-variant: #e3e2e2;
+  --color-on-surface: #1b1c1c;
+  --color-on-surface-variant: #464654;
+  --color-inverse-surface: #303031;
+  --color-inverse-on-surface: #f2f0f0;
+  --color-outline: #767685;
+  --color-outline-variant: #c6c5d6;
+  --color-error: #ba1a1a;
+
+  /* Spacing Scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --gutter: 1rem;
+  --gutter-lg: 1.5rem;
+  --margin: 1.25rem;
+  --margin-desktop: 3rem;
+
+  /* Radii */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 0.75rem;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(27, 28, 28, 0.06), 0 1px 2px rgba(27, 28, 28, 0.04);
+  --shadow-md: 0 8px 24px rgba(27, 28, 28, 0.08);
+  --shadow-xl: 0 24px 60px rgba(27, 28, 28, 0.22);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Typography */
+  --font-sans: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+  --max-width: 80rem;
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  direction: rtl;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-primary-fixed);
+  color: var(--color-primary);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-primary-container);
+  outline-offset: 2px;
+}
+
+/* Typography Utilities */
+.display-lg {
+  font-size: 36px;
+  line-height: 46px;
+  letter-spacing: -0.015em;
+  font-weight: 800;
+  text-wrap: balance;
+}
+
+.headline-lg {
+  font-size: 28px;
+  line-height: 38px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.headline-md {
+  font-size: 26px;
+  line-height: 36px;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.headline-sm {
+  font-size: 22px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.title-lg {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.title-md {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.body-lg {
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 400;
+}
+
+.body-md {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+
+.label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.label-sm {
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 768px) {
+  .display-lg {
+    font-size: 56px;
+    line-height: 68px;
+    letter-spacing: -0.02em;
+  }
+
+  .headline-lg {
+    font-size: 40px;
+    line-height: 52px;
+    letter-spacing: -0.015em;
+  }
+
+  .headline-md {
+    font-size: 28px;
+    line-height: 38px;
+  }
+}
+
+/* Layout Container */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--margin-desktop);
+  }
+}
+
+.page-main {
+  flex: 1;
+  width: 100%;
+}
+
+.page-section-pad {
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .page-section-pad-lg {
+    padding-block: 4rem;
+  }
+}
+
+/* Scrollbar Helper */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Sticky Glassmorphic Top Navigation Bar
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.site-header.is-scrolled {
+  background-color: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 2px 12px rgba(27, 28, 28, 0.08);
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 4rem;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .header-inner {
+    height: 5rem;
+  }
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-md);
+  transition: transform 0.2s var(--ease-editorial);
+}
+
+.brand-link:active {
+  transform: scale(0.97);
+}
+
+.brand-logo {
+  height: 2rem;
+  width: auto;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .brand-logo {
+    height: 2.5rem;
+  }
+}
+
+.brand-name {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 800;
+  color: var(--color-on-surface);
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.desktop-nav {
+  display: none;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .desktop-nav {
+    display: flex;
+  }
+}
+
+.nav-link {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+}
+
+.nav-link.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+  border-bottom-color: var(--color-primary);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .header-actions {
+    gap: 0.75rem;
+  }
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-pill);
+  color: var(--color-on-surface);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-primary);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.btn.header-cta {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .btn.header-cta {
+    display: inline-flex;
+  }
+}
+
+.mobile-menu-toggle {
+  display: inline-flex;
+}
+
+@media (min-width: 768px) {
+  .mobile-menu-toggle {
+    display: none;
+  }
+}
+
+.mobile-drawer {
+  display: none;
+  background-color: var(--color-surface-container-lowest);
+  border-top: 1px solid rgba(198, 197, 214, 0.35);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-md) var(--margin) var(--space-lg);
+}
+
+.mobile-drawer.is-open {
+  display: block;
+  animation: slideDown 0.22s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .mobile-drawer,
+  .mobile-drawer.is-open {
+    display: none;
+  }
+}
+
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-primary);
+}
+
+.mobile-nav-link.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+  background-color: rgba(225, 224, 255, 0.45);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-xl);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.16s var(--ease-editorial), border-color 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-lg {
+  padding: 0.875rem 1.75rem;
+}
+
+.btn-primary {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secondary);
+}
+
+.btn-white {
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+}
+
+.btn-white:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.btn-soft {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+}
+
+.btn-soft:hover {
+  background-color: var(--color-surface-container-high);
+}
+
+.btn-dark {
+  background-color: var(--color-on-surface);
+  color: var(--color-on-primary);
+}
+
+.btn-dark:hover {
+  background-color: var(--color-primary-container);
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.text-link:hover {
+  color: var(--color-secondary);
+}
+
+/* ==========================================================================
+   Home — Full-Bleed Editorial Campaigns
+   ========================================================================== */
+.campaign {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-inverse-surface);
+}
+
+.campaign-hero {
+  height: 82vh;
+  min-height: 540px;
+  max-height: 860px;
+}
+
+.campaign-secondary {
+  height: 72vh;
+  min-height: 460px;
+  max-height: 760px;
+  margin-top: var(--space-xl);
+}
+
+.campaign-tertiary {
+  height: 70vh;
+  min-height: 440px;
+  max-height: 720px;
+  margin-top: var(--space-xl);
+}
+
+.campaign-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.campaign-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(27, 28, 28, 0.76) 0%,
+    rgba(27, 28, 28, 0.24) 48%,
+    rgba(27, 28, 28, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.campaign-overlay {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding-bottom: 3rem;
+}
+
+@media (min-width: 768px) {
+  .campaign-overlay {
+    padding-bottom: 4rem;
+  }
+}
+
+.campaign-content {
+  max-width: 40rem;
+}
+
+.campaign-content h1,
+.campaign-content h2 {
+  color: var(--color-on-primary);
+  margin-bottom: 0.9rem;
+}
+
+.campaign-content p {
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 1.75rem;
+  max-width: 34rem;
+}
+
+.campaign-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   Home — 2-Column Promotional Collection Panels
+   ========================================================================== */
+.collections-section {
+  padding-block: var(--space-xl);
+  scroll-margin-top: 5.5rem;
+}
+
+@media (min-width: 768px) {
+  .collections-section {
+    padding-block: 4rem;
+  }
+}
+
+.collections-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+}
+
+@media (min-width: 768px) {
+  .collections-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.collection-panel {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 460px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+  text-align: right;
+}
+
+@media (min-width: 768px) {
+  .collection-panel {
+    height: 540px;
+  }
+}
+
+.collection-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s var(--ease-editorial);
+}
+
+.collection-panel:hover img {
+  transform: scale(1.035);
+}
+
+.collection-panel-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(27, 28, 28, 0.78) 0%,
+    rgba(27, 28, 28, 0.16) 50%,
+    rgba(27, 28, 28, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.collection-panel-body {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  padding: 2rem;
+}
+
+.collection-panel-body h3 {
+  color: var(--color-on-primary);
+  margin-bottom: 0.35rem;
+}
+
+.collection-panel-body p {
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 1rem;
+}
+
+.collection-panel-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-xl);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.collection-panel:hover .collection-panel-cta {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+}
+
+/* ==========================================================================
+   Featured & Catalog Product Grids
+   ========================================================================== */
+.section-header-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+@media (min-width: 640px) {
+  .section-header-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.section-kicker {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.products-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+}
+
+@media (min-width: 640px) {
+  .products-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.products-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter);
+}
+
+@media (min-width: 640px) {
+  .products-grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gutter-lg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .products-grid-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .products-grid-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  transition: transform 0.3s var(--ease-editorial);
+}
+
+.product-card--elevate:hover {
+  transform: translateY(-6px);
+}
+
+.product-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+  margin-bottom: var(--space-md);
+}
+
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s var(--ease-editorial);
+}
+
+.product-card:hover .product-media img {
+  transform: scale(1.035);
+}
+
+.product-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.product-cat {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0.25rem;
+}
+
+.product-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin-bottom: 0.25rem;
+}
+
+.product-title-btn {
+  text-align: right;
+  transition: color 0.2s ease;
+}
+
+.product-title-btn:hover {
+  color: var(--color-primary);
+}
+
+.product-desc {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-sm);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-md);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-sm);
+}
+
+.product-card-actions .btn {
+  padding: 0.65rem 0.6rem;
+  font-size: 13px;
+}
+
+/* ==========================================================================
+   Home — Benefits Strip & Final CTA
+   ========================================================================== */
+.benefits-section {
+  background-color: var(--color-surface-container-low);
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .benefits-section {
+    padding-block: 4rem;
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+}
+
+@media (min-width: 640px) {
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .benefits-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.benefit-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  height: 100%;
+}
+
+.benefit-icon {
+  color: var(--color-primary);
+  margin-bottom: 1rem;
+}
+
+.benefit-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.benefit-card p {
+  color: var(--color-on-surface-variant);
+}
+
+.final-cta-section {
+  padding-block: 4rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .final-cta-section {
+    padding-block: 6rem;
+  }
+}
+
+.final-cta-inner {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.final-cta-inner h2 {
+  margin-bottom: 1rem;
+}
+
+.final-cta-inner p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   Products Page — Category Filters & Empty State
+   ========================================================================== */
+.page-header {
+  max-width: 44rem;
+  margin-bottom: var(--space-xl);
+}
+
+.page-header h1 {
+  margin-bottom: var(--space-sm);
+}
+
+.page-header p {
+  color: var(--color-on-surface-variant);
+}
+
+.filters-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin-bottom: var(--space-xl);
+}
+
+.filter-btn {
+  flex-shrink: 0;
+  padding: 0.65rem 1.5rem;
+  border-radius: var(--radius-xl);
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary-container);
+}
+
+.filter-btn.is-active {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary-container);
+}
+
+.empty-state {
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-xl);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-state p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   About Page — Editorial Storytelling
+   ========================================================================== */
+.about-hero {
+  padding-top: var(--space-xl);
+  padding-bottom: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .about-hero {
+    padding-block: 6rem;
+  }
+}
+
+.about-hero-inner {
+  max-width: 48rem;
+}
+
+.about-kicker {
+  display: inline-block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: var(--space-md);
+}
+
+.about-hero h1 {
+  margin-bottom: var(--space-lg);
+}
+
+.about-hero p {
+  color: var(--color-on-surface-variant);
+  max-width: 42rem;
+}
+
+.editorial-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  padding-block: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .editorial-stack {
+    gap: 8rem;
+  }
+}
+
+.editorial-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .editorial-row {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.editorial-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.editorial-text p {
+  color: var(--color-on-surface-variant);
+  line-height: 1.85;
+}
+
+.editorial-media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+}
+
+.editorial-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .editorial-row--text-first .editorial-text {
+    grid-column: 1 / span 5;
+  }
+
+  .editorial-row--text-first .editorial-media {
+    grid-column: 7 / span 6;
+  }
+
+  .editorial-row--media-first .editorial-media {
+    grid-column: 1 / span 6;
+    order: 1;
+  }
+
+  .editorial-row--media-first .editorial-text {
+    grid-column: 8 / span 5;
+    order: 2;
+  }
+}
+
+@media (max-width: 767px) {
+  .editorial-row--media-first .editorial-text {
+    order: 1;
+  }
+
+  .editorial-row--media-first .editorial-media {
+    order: 2;
+  }
+}
+
+.about-cta-card {
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .about-cta-card {
+    padding: 4rem;
+  }
+}
+
+.about-cta-card h2 {
+  max-width: 42rem;
+}
+
+/* ==========================================================================
+   Contact Page — Telegram Card, Form & FAQ Accordion
+   ========================================================================== */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gutter-lg);
+  align-items: start;
+  margin-bottom: 4rem;
+}
+
+@media (min-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: repeat(12, 1fr);
+    margin-bottom: 5rem;
+  }
+}
+
+.telegram-card {
+  background-color: var(--color-surface-container-low);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+@media (min-width: 768px) {
+  .telegram-card {
+    padding: var(--space-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .telegram-card {
+    grid-column: span 5;
+  }
+}
+
+.telegram-icon-box {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-xl);
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-lg);
+}
+
+.telegram-card h2 {
+  margin-bottom: var(--space-sm);
+}
+
+.telegram-card > div > p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-lg);
+  line-height: 1.75;
+}
+
+.telegram-handle-box {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid rgba(198, 197, 214, 0.45);
+  border-radius: var(--radius-xl);
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.telegram-handle-label {
+  display: block;
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  margin-bottom: 0.15rem;
+}
+
+.telegram-handle-value {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  direction: ltr;
+  display: inline-block;
+}
+
+.telegram-handle-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-primary-container);
+}
+
+.copy-handle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem;
+  border-radius: var(--radius-md);
+  color: var(--color-on-surface-variant);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-handle-btn:hover {
+  background-color: var(--color-surface-container-low);
+  color: var(--color-primary);
+}
+
+.contact-form-card {
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid rgba(198, 197, 214, 0.55);
+  border-radius: var(--radius-xl);
+  padding: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .contact-form-card {
+    padding: var(--space-xl);
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-form-card {
+    grid-column: span 7;
+  }
+}
+
+.contact-form-card h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.contact-form-card > p {
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-lg);
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .form-row-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-xs);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background-color: var(--color-surface-container-low);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  font-size: 14px;
+  color: var(--color-on-surface);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--color-outline);
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--color-primary-container);
+  background-color: var(--color-surface-container-lowest);
+  box-shadow: 0 0 0 2px rgba(32, 35, 165, 0.14);
+}
+
+.form-textarea {
+  resize: none;
+  min-height: 7.5rem;
+}
+
+.form-confirmation {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-primary-fixed);
+  color: var(--color-on-primary-fixed);
+  font-size: 14px;
+}
+
+.form-confirmation.is-visible {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+.faq-section {
+  max-width: 56rem;
+  margin-inline: auto;
+}
+
+.faq-header {
+  margin-bottom: var(--space-lg);
+}
+
+.faq-header h2 {
+  margin-bottom: var(--space-xs);
+}
+
+.faq-header p {
+  color: var(--color-on-surface-variant);
+}
+
+.faq-list {
+  border-top: 1px solid rgba(198, 197, 214, 0.45);
+  border-bottom: 1px solid rgba(198, 197, 214, 0.45);
+}
+
+.faq-item {
+  border-bottom: 1px solid rgba(198, 197, 214, 0.45);
+  padding-block: var(--space-md);
+}
+
+.faq-item:last-child {
+  border-bottom: none;
+}
+
+.faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  text-align: right;
+  padding-block: var(--space-xs);
+}
+
+.faq-trigger span:first-child {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  transition: color 0.2s ease;
+}
+
+.faq-trigger:hover span:first-child {
+  color: var(--color-primary-container);
+}
+
+.faq-chevron {
+  color: var(--color-on-surface-variant);
+  flex-shrink: 0;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.faq-item.is-open .faq-chevron {
+  transform: rotate(180deg);
+  color: var(--color-primary-container);
+}
+
+.faq-content {
+  display: none;
+  padding-top: var(--space-sm);
+  padding-bottom: var(--space-xs);
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--color-on-surface-variant);
+}
+
+.faq-item.is-open .faq-content {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  width: 100%;
+  background-color: var(--color-surface-container-low);
+  margin-top: auto;
+}
+
+.footer-inner {
+  padding-block: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-brand {
+    align-items: flex-start;
+    text-align: right;
+  }
+}
+
+.footer-brand p {
+  font-size: 14px;
+  color: var(--color-on-surface-variant);
+  max-width: 19rem;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-md) var(--space-lg);
+}
+
+.footer-link {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--color-primary);
+}
+
+.footer-link.is-active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.footer-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+@media (min-width: 768px) {
+  .footer-meta {
+    align-items: flex-end;
+  }
+}
+
+.footer-social {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.social-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-container-lowest);
+  color: var(--color-on-surface);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.social-circle:hover {
+  color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+}
+
+/* ==========================================================================
+   Modals (Product Detail & Live Search)
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(27, 28, 28, 0.56);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal-backdrop--top {
+  align-items: flex-start;
+  padding-top: 4rem;
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop--top {
+    padding-top: 6rem;
+  }
+}
+
+.product-modal {
+  position: relative;
+  width: 100%;
+  max-width: 56rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  display: grid;
+  grid-template-columns: 1fr;
+  animation: scaleIn 0.24s var(--ease-editorial);
+}
+
+@media (min-width: 768px) {
+  .product-modal {
+    grid-template-columns: repeat(12, 1fr);
+  }
+}
+
+.modal-close-float {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-pill);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-on-surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease;
+}
+
+.modal-close-float:hover {
+  background-color: var(--color-surface-container);
+}
+
+.product-modal-media {
+  background-color: var(--color-surface-container-low);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .product-modal-media {
+    grid-column: span 6;
+    aspect-ratio: auto;
+    min-height: 520px;
+  }
+}
+
+.product-modal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-modal-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .product-modal-body {
+    grid-column: span 6;
+    padding: 2rem;
+  }
+}
+
+.size-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.size-guide-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.size-guide-toggle:hover {
+  color: var(--color-secondary);
+}
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.size-btn {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--color-surface-container-low);
+  color: var(--color-on-surface);
+  border: 1px solid var(--color-outline-variant);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.size-btn:hover {
+  border-color: var(--color-primary-container);
+}
+
+.size-btn.is-active {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary-container);
+}
+
+.size-guide-box {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-low);
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  line-height: 1.7;
+}
+
+.size-guide-box.is-open {
+  display: block;
+}
+
+.specs-list {
+  border-top: 1px solid rgba(198, 197, 214, 0.45);
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  font-size: 14px;
+}
+
+.specs-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+@media (min-width: 640px) {
+  .specs-row {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.specs-row dt {
+  color: var(--color-on-surface-variant);
+  flex-shrink: 0;
+}
+
+.specs-row dd {
+  color: var(--color-on-surface);
+  font-weight: 500;
+}
+
+@media (min-width: 640px) {
+  .specs-row dd {
+    text-align: left;
+  }
+}
+
+.modal-order-note {
+  font-size: 12px;
+  color: var(--color-on-surface-variant);
+  text-align: center;
+  margin-top: 0.6rem;
+}
+
+/* Search Modal */
+.search-modal {
+  width: 100%;
+  max-width: 42rem;
+  max-height: 80vh;
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xl);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: scaleIn 0.2s var(--ease-editorial);
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid rgba(198, 197, 214, 0.45);
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--color-on-surface);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-cats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.75rem 1.25rem;
+  background-color: rgba(245, 243, 243, 0.7);
+  border-bottom: 1px solid rgba(198, 197, 214, 0.35);
+}
+
+.search-cat-link {
+  flex-shrink: 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-container-lowest);
+  border: 1px solid rgba(198, 197, 214, 0.6);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-on-surface);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.search-cat-link:hover {
+  border-color: var(--color-primary-container);
+  color: var(--color-primary);
+}
+
+.search-results {
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.search-result-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem;
+  border-radius: var(--radius-xl);
+  text-align: right;
+  transition: background-color 0.2s ease;
+}
+
+.search-result-item:hover {
+  background-color: var(--color-surface-container-low);
+}
+
+.search-thumb {
+  width: 3.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-container-low);
+  flex-shrink: 0;
+}
+
+.search-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-result-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-result-title {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-result-price {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-primary);
+}
+
+.search-empty {
+  padding: 3rem 1rem;
+  text-align: center;
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+}
+
+/* Fallback Image Container */
+.img-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: 100%;
+  padding: 1.5rem;
+  text-align: center;
+  background: linear-gradient(135deg, #f5f3f3 0%, #e9e8e7 100%);
+  color: var(--color-on-surface-variant);
+  font-size: 12px;
+}
+
+/* ==========================================================================
+   Scroll Reveal & Keyframe Animations
+   ========================================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s var(--ease-editorial), transform 0.65s var(--ease-editorial);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <!-- TopNavBar -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="./index.html">
+          <img
+            class="brand-logo"
+            src="https://lh3.googleusercontent.com/aida/ALJJyrBL9_lKDsXEl1xNpqyTpQXWYTjO2NlYV5xLLptQ65S9QvExU3pbbrFlUIvnPvCARYk4Qe4GDHyJK2nBa0Wg2QOwP_PCuwQhXzw02mFLzJs1Xx8OYBZp4tlfk9iIJ8dmwBeERHJrf9gkjlFe6rzzdAKICFc8Hri_0-DfxwP5FiOJAwHlQEVlRhrxUD2tk9bvbguXBRffK5ecKu7J4hxKKjDXOUFt70NPaxPcprtaJOL8"
+            alt="آیرا استایل"
+            referrerpolicy="no-referrer"
+          />
+          <span class="brand-name">آیرا استایل</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="منوی اصلی">
+          <a class="nav-link" href="./index.html">صفحه اصلی</a>
+          <a class="nav-link" href="./products.html">محصولات</a>
+          <a class="nav-link" href="./index.html#collections">کالکشن جدید</a>
+          <a class="nav-link is-active" href="./about.html">درباره ما</a>
+          <a class="nav-link" href="./contact.html">تماس با ما</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-open-search aria-label="جستجو">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </button>
+          <a class="icon-btn" href="https://t.me/AyraStyle_bot" target="_blank" rel="noopener noreferrer" aria-label="تلگرام">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          </a>
+          <a class="btn btn-primary header-cta" href="https://t.me/AyraStyle_bot" target="_blank" rel="noopener noreferrer">
+            خرید آنلاین
+          </a>
+          <button type="button" class="icon-btn mobile-menu-toggle" id="mobile-menu-btn" aria-label="منو" aria-expanded="false" aria-controls="mobile-drawer">
+            <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            <svg class="icon-close" style="display:none" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer">
+        <nav class="mobile-nav-list" aria-label="منوی موبایل">
+          <a class="mobile-nav-link" href="./index.html">صفحه اصلی</a>
+          <a class="mobile-nav-link" href="./products.html">محصولات</a>
+          <a class="mobile-nav-link" href="./index.html#collections">کالکشن جدید</a>
+          <a class="mobile-nav-link is-active" href="./about.html">درباره ما</a>
+          <a class="mobile-nav-link" href="./contact.html">تماس با ما</a>
+          <a class="btn btn-primary btn-full" style="margin-top:0.5rem" href="https://t.me/AyraStyle_bot" target="_blank" rel="noopener noreferrer">
+            خرید آنلاین
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- 1. HERO STORYTELLING -->
+      <section class="container about-hero">
+        <div class="about-hero-inner reveal">
+          <span class="about-kicker">داستان آیرا استایل</span>
+          <h1 class="display-lg">آیرا استایل؛ فراتر از یک انتخاب</h1>
+          <p class="body-lg">ما باور داریم استایل، راهی برای بیان شخصیت و سلیقه توست.</p>
+        </div>
+      </section>
+
+      <!-- 2. ALTERNATING EDITORIAL SECTIONS -->
+      <section class="container editorial-stack">
+        <div class="editorial-row editorial-row--text-first reveal">
+          <div class="editorial-text">
+            <h2 class="headline-md">نگاهی متفاوت به دنیای پوشاک</h2>
+            <p class="body-lg">در آیرا استایل، لباس تنها یک پوشش روزمره نیست؛ بلکه ترکیبی از فرم، بافت و هویت است. ما با الهام از مینیمالیسم جهانی و ظرافت‌های مدرن، قطعاتی را گردآوری می‌کنیم که در عین سادگی، حضوری متمایز و ماندگار دارند.</p>
+          </div>
+          <div class="editorial-media">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYct7Zb9lXykVqOfrS9Oh0ssjA0fVXLq19yZZmD_qXyBt-oxOrVGa9fKIabakSQDM7ET-n8mgjyOkDRi4yEuUweVa2FB2u-45EM1mgxqK81wpbPnJ4ne_0JMLJHTwsJ3f8XFLpSQQcfpA9-jOR8Bth7Dqa_oIbNX8CTXogxCaXYSdvy4GfHQKnHtsh_PWq6Ml_mAs0auxcgGmDDC2gEuux_vwkBusKY9OwyDwMcQed" alt="نگاهی متفاوت به دنیای پوشاک در آیرا استایل" referrerpolicy="no-referrer" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="editorial-row editorial-row--media-first reveal">
+          <div class="editorial-media">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZmqlXFBtuSobKgI47Bqb1l_iq49EWMxmtWlKDL5HfOzqENnDlIgqdc-t3XSc5Sb-hsV_IogC_WcgDTOIyFax0P7pxwN5_nAY9XyekyvWHYso1_62mFvYY7-_V-85yiPkcPOTqIpQSJNNI4G6q6I3Z7_Gukch-TVhTQUgg3asNx5sNE7gQD_tnt2_AJSwNlcSUF8dH9SsfTl6R-wigLuWKAO5P3wBRbK3SIBCihSN9" alt="جزئیات دوخت و کیفیت پارچه‌های طبیعی" referrerpolicy="no-referrer" loading="lazy" />
+          </div>
+          <div class="editorial-text">
+            <h2 class="headline-md">اصالت در کنار زیبایی</h2>
+            <p class="body-lg">کیفیت پارچه، دقت در دوخت و تناسب برش‌ها، پایه‌های اصلی هر انتخاب در آیرا استایل هستند. ما به جای دنبال کردن موج‌های زودگذر، بر اصالت و ماندگاری تمرکز می‌کنیم تا هر قطعه برای سال‌ها بخشی ارزشمند از کمد شما باقی بماند.</p>
+          </div>
+        </div>
+
+        <div class="editorial-row editorial-row--text-first reveal">
+          <div class="editorial-text">
+            <h2 class="headline-md">انتخاب با دقت</h2>
+            <p class="body-lg">هر محصول پیش از قرار گرفتن در کلکسیون آیرا استایل، از نظر کیفیت مواد اولیه، راحتی در استفاده روزمره و هماهنگی با استایل‌های مدرن بررسی می‌شود. هدف ما ارائه مجموعه‌ای گزینش‌شده است که انتخاب را برای شما مطمئن و لذت‌بخش کند.</p>
+          </div>
+          <div class="editorial-media">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJj2tIsQXqZSbLvb56TIw-v-41ODpo7uETuxtuTkjI2MuptbEmU9mMuzMorCYoWsGSpt35qgSvLbwIocatuciYXLc_IgH7-fJKlNWauN_Jsb8BYGhvyt-DJl9ySU9S6ApDQl7p1OfO8gRgCTaDm3Kh6KhIlVcrL008p8CucMkgpZ3fVidbS_hNtlGmtcua5sX5zhiOHldNLZIN10W022aMuWbgzCmL1REIjymtv2bI" alt="مجموعه گزینش‌شده در شوروم آیرا استایل" referrerpolicy="no-referrer" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="editorial-row editorial-row--media-first reveal">
+          <div class="editorial-media">
+            <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBg944WoKCyggbcWXYEvXICuSCbIraJN7ZroBUbty1FPd_BpTH8lpm7tRLbH9ApjRk1WXsK6BukaMd14ZVl8wldaj9wCZwK3IisJBX4WgDE-8mz-v6AexAn0dQAqXkXaTbQNmWYkep94kslliSnm98t-ngunoHosMggLKxxxL_dXtJGIEzqAQ5SIA7Q-MsYBeXtCoJ4MXxv3IeROfCsFdd-LiRJMoEEap0r63xgX6J6" alt="بسته‌بندی مینیمال و لوکس سفارش‌های آیرا استایل" referrerpolicy="no-referrer" loading="lazy" />
+          </div>
+          <div class="editorial-text">
+            <h2 class="headline-md">تجربه خرید ساده‌تر</h2>
+            <p class="body-lg">از لحظه مشاهده محصولات تا ثبت سفارش و دریافت بسته، همه‌چیز با شفافیت و سرعت طراحی شده است. ما در آیرا استایل تلاش می‌کنیم فرآیند خرید آنلاین را به تجربه‌ای ساده، بی‌دغدغه و در شأن سلیقه شما تبدیل کنیم.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FINAL CTA -->
+      <section class="container page-section-pad page-section-pad-lg reveal" style="margin-bottom:2rem">
+        <div class="about-cta-card">
+          <h2 class="headline-lg">آیرا استایل، برای انتخاب‌هایی که به تو تعلق دارند.</h2>
+          <a class="btn btn-primary btn-lg" href="./products.html">مشاهده محصولات</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand-link" href="./index.html">
+          <img class="brand-logo" style="height:2rem" src="https://lh3.googleusercontent.com/aida/ALJJyrBL9_lKDsXEl1xNpqyTpQXWYTjO2NlYV5xLLptQ65S9QvExU3pbbrFlUIvnPvCARYk4Qe4GDHyJK2nBa0Wg2QOwP_PCuwQhXzw02mFLzJs1Xx8OYBZp4tlfk9iIJ8dmwBeERHJrf9gkjlFe6rzzdAKICFc8Hri_0-DfxwP5FiOJAwHlQEVlRhrxUD2tk9bvbguXBRffK5ecKu7J4hxKKjDXOUFt70NPaxPcprtaJOL8" alt="آیرا استایل" referrerpolicy="no-referrer" />
+          <span class="brand-name">آیرا استایل</span>
+        </a>
+        <nav class="footer-nav" aria-label="لینک‌های فوتر">
+          <a class="footer-link" href="./index.html">صفحه اصلی</a>
+          <a class="footer-link" href="./products.html">محصولات</a>
+          <a class="footer-link is-active" href="./about.html">درباره ما</a>
+          <a class="footer-link" href="./contact.html">تماس با ما</a>
+          <a class="footer-link" href="./contact.html">حریم خصوصی</a>
+        </nav>
+        <p class="footer-copy">© ۱۴۰۵ آیرا استایل. تمامی حقوق محفوظ است.</p>
+      </div>
+    </footer>
+
+    <!-- Live Search Modal -->
+    <div class="modal-backdrop modal-backdrop--top" id="search-modal-backdrop" role="dialog" aria-modal="true" aria-label="جستجو در محصولات">
+      <div class="search-modal">
+        <div class="search-bar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" style="color:var(--color-on-surface-variant);flex-shrink:0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="global-search-input" class="search-input" type="search" placeholder="جستجوی مانتو عربی، عبایه، چادر، شال..." />
+          <button type="button" class="icon-btn" data-close-search aria-label="بستن جستجو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <div class="search-cats no-scrollbar">
+          <a class="search-cat-link" href="./products.html?category=%D9%BE%D9%88%D8%B4%D8%A7%DA%A9+%D8%B2%D9%86%D8%A7%D9%86%D9%87">پوشاک زنانه</a>
+          <a class="search-cat-link" href="./products.html?category=%D9%BE%D9%88%D8%B4%D8%A7%DA%A9+%D9%85%D8%B1%D8%AF%D8%A7%D9%86%D9%87">پوشاک مردانه</a>
+          <a class="search-cat-link" href="./products.html?category=%D9%85%D8%A7%D9%86%D8%AA%D9%88+%D8%B9%D8%B1%D8%A8%DB%8C">مانتو عربی</a>
+          <a class="search-cat-link" href="./products.html?category=%DA%86%D8%A7%D8%AF%D8%B1+%D9%88+%D9%BE%D9%88%D8%B4%D8%B4">چادر و پوشش</a>
+          <a class="search-cat-link" href="./products.html?category=%D8%B4%D8%A7%D9%84+%D9%88+%D8%B1%D9%88%D8%B3%D8%B1%DB%8C">شال و روسری</a>
+        </div>
+        <div class="search-results" id="global-search-results"></div>
+      </div>
+    </div>
+
+    <!-- Product Detail Modal (for search results) -->
+    <div class="modal-backdrop" id="product-modal-backdrop" role="dialog" aria-modal="true" aria-label="جزئیات محصول">
+      <div class="product-modal">
+        <button type="button" class="modal-close-float" data-close-product-modal aria-label="بستن">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+        <div class="product-modal-media">
+          <img data-modal-image src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="product-modal-body">
+          <div class="form-stack">
+            <div>
+              <span class="section-kicker" data-modal-category></span>
+              <h2 class="headline-sm" style="margin-bottom:0.4rem" data-modal-title></h2>
+              <div class="title-lg tabular-nums" data-modal-price></div>
+            </div>
+            <p class="body-md" style="color:var(--color-on-surface-variant)" data-modal-desc></p>
+            <div>
+              <div class="size-row-header">
+                <span class="label-lg">انتخاب سایز</span>
+                <button type="button" class="size-guide-toggle" data-size-guide-toggle>
+                  <span>راهنمای سایز</span>
+                </button>
+              </div>
+              <div class="size-options" data-modal-sizes></div>
+              <div class="size-guide-box" data-size-guide-box>
+                برای اطمینان از تن‌خور دقیق، قد و دور سینه خود را برای پشتیبانی تلگرام ارسال کنید تا سایز مناسب شما پیشنهاد شود.
+              </div>
+            </div>
+            <dl class="specs-list">
+              <div class="specs-row"><dt>جنس پارچه</dt><dd data-modal-fabric></dd></div>
+              <div class="specs-row"><dt>تن‌خور و فرم</dt><dd data-modal-fit></dd></div>
+              <div class="specs-row"><dt>نحوه نگهداری</dt><dd data-modal-care></dd></div>
+            </dl>
+          </div>
+          <div>
+            <a class="btn btn-primary btn-full btn-lg" href="https://t.me/AyraStyle_bot" target="_blank" rel="noopener noreferrer">سفارش در تلگرام</a>
+            <p class="modal-order-note">سایز انتخابی: <span data-modal-selected-size></span> · ارسال سریع به سراسر کشور</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+/* ==========================================================================
+   آیرا استایل (Ayra Style) — Static Catalog & Brand Data
+   ========================================================================== */
+window.AYRA_CONFIG = {
+  telegramUrl: 'https://t.me/AyraStyle_bot',
+  telegramHandle: '@AyraStyle_bot',
+  logoUrl:
+    'https://lh3.googleusercontent.com/aida/ALJJyrBL9_lKDsXEl1xNpqyTpQXWYTjO2NlYV5xLLptQ65S9QvExU3pbbrFlUIvnPvCARYk4Qe4GDHyJK2nBa0Wg2QOwP_PCuwQhXzw02mFLzJs1Xx8OYBZp4tlfk9iIJ8dmwBeERHJrf9gkjlFe6rzzdAKICFc8Hri_0-DfxwP5FiOJAwHlQEVlRhrxUD2tk9bvbguXBRffK5ecKu7J4hxKKjDXOUFt70NPaxPcprtaJOL8',
+  categories: [
+    'همه محصولات',
+    'پوشاک زنانه',
+    'پوشاک مردانه',
+    'مانتو عربی',
+    'چادر و پوشش',
+    'شال و روسری',
+  ],
+};
+
+window.AYRA_PRODUCTS = [
+  {
+    id: 'eliza-abaya',
+    title: 'عبای مجلسی الیزا',
+    category: 'مانتو عربی',
+    priceLabel: '۴,۸۵۰,۰۰۰ تومان',
+    description: 'پارچه کرپ حریر اعلا با برش آزاد و دوخت ظریف',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBkGt-2kJLed3SGAEkeNAYADDlZaklGCO43gRAcxRvDXX10ZRmRgQ6yRlS0HTJe91dxwvIPVJIZvdYU5Tz3Tzkn2KxG85kGuBUyUMBbctqDS11GMEz2-d4BNTFR06ICZEMokhJV725F_YJ2SSeOEt1vmE3ogxx24tKbN-V_ZHtMrLNXuBVQ4AYkMB7MWVasfXJouOypZEbIx4oVfZTXjMSJLb9xeqAFYEehcEQxwWI-',
+    fabric: 'کرپ حریر درجه‌یک با ایستایی نرم و ریزش طبیعی',
+    fit: 'برش آزاد و متناسب با استایل مجلسی و رسمی',
+    sizes: ['فری سایز (۳۶ تا ۴۶)', 'سایز ۱ (۳۶-۴۰)', 'سایز ۲ (۴۲-۴۶)'],
+    care: 'شست‌وشوی ملایم با آب سرد و اتوکشی غیرمستقیم با بخار',
+    featured: true,
+  },
+  {
+    id: 'ava-trench',
+    title: 'مانتو ترنچ مینیمال آوا',
+    category: 'پوشاک زنانه',
+    priceLabel: '۳,۹۰۰,۰۰۰ تومان',
+    description: 'طراحی مدرن با یقه کلاسیک و کمربند هم‌رنگ',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAbTKTDn-W91cTSM2xu13E3HAx4vfSTE956aVEx0ZyVDINWEysjfH0uzmurWc9KH1wMX3B3v8daB0KnMoFTMMvfEW9XpLNxgymJ8zPdexe-lIKDUq5wxWqP4qHs6eWi_3zyZ5K1dNw2gE2Gf1RN_OFWTmpKjJUFy2Ml-O6WPDdx4gtjphvSfiC0nzDn8_VCjWltX-TqcMNJPS7ayIveRnZfwRArBolynJI-2ROGsnL8',
+    fabric: 'کژوال کتان و ویسکوز با آستر سبک و بافت تنفس‌پذیر',
+    fit: 'اورسایز ساختاریافته با کمربند قابل تنظیم',
+    sizes: ['S / ۳۶-۳۸', 'M / ۴۰-۴۲', 'L / ۴۴-۴۶'],
+    care: 'خشک‌شویی پیشنهادی برای حفظ ساختار یقه و سرشانه',
+    featured: true,
+  },
+  {
+    id: 'kian-overshirt',
+    title: 'اورشرت پشمی کیان',
+    category: 'پوشاک مردانه',
+    priceLabel: '۳,۴۵۰,۰۰۰ تومان',
+    description: 'تن‌خور اسلیم و پارچه باکیفیت مناسب استایل روزمره',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAGBh5EEOc2f7_dLSxduz6Hukbejr2dqB42WWRO8rcxxOFCk2BBAXACO7BJe6asZzSkvGKznTqwrPaPhujbrfG3CN_bC4t1TljXcPltgxJlpBe3NrAEAHXyERnpJqtz2g8JIQEsH2OqBOOfNLhMZGiOKNCH555q0Ryi7wYpS1JhDdkfr37N7xNz2stSm_zO0qLekRozvYGqyEu1ejH0jjF9XzVe3TBfvL8fCn_Yy4cB',
+    fabric: 'فوتر پشمی سبک با دکمه‌های مات هم‌رنگ',
+    fit: 'تن‌خور اسلیم مدرن مناسب لایه‌پوشی در فصول خنک',
+    sizes: ['M', 'L', 'XL', 'XXL'],
+    care: 'شست‌وشوی دستی یا خشک‌شویی ملایم در دمای پایین',
+    featured: true,
+  },
+  {
+    id: 'classic-arabic-manto',
+    title: 'مانتو عربی کلاسیک',
+    category: 'مانتو عربی',
+    priceLabel: '۲,۴۵۰,۰۰۰ تومان',
+    description: 'طراحی مینیمال با پارچه کرپ اعلا و برش آزاد برای استایل روزمره و رسمی.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBQQMWEOWI9-LmMGzHI3rVeQ9skV7AQHtvKC5eKjks7i6brrtIi91GzFIMdoig3SetKjhPXGD8Op8w8kcnUOU8AW1CJCwEHVMj_kyeS4kJPNm1SPCrIu14GKnm-0KyZELZ1LpQkbTH3St8EVpvgYfhZN09Ca1m6W48V9caHe_UpWdJZVYA2YkOjh-aYudjNUd7LtKDHzQTVntnsDSJRl8bnlRD-D9h6Wjfa2BMN-0nb',
+    fabric: 'کرپ مشکی مات ضدچروک با لطافت بالا',
+    fit: 'آزاد و راحت با قد استاندارد ۱۳۵ سانتی‌متر',
+    sizes: ['فری سایز', 'سایز ۱ (۳۶-۴۲)', 'سایز ۲ (۴۴-۴۸)'],
+    care: 'شست‌وشو با مایع مشکین‌شوی ملایم و آب سرد',
+  },
+  {
+    id: 'formal-abaya',
+    title: 'عبایه مجلسی',
+    category: 'پوشاک زنانه',
+    priceLabel: '۳,۲۰۰,۰۰۰ تومان',
+    description: 'دوخت ظریف و ایستایی بی‌نقص، مناسب مجالس رسمی و دورهمی‌های خاص.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCESLs5f8dqX9R37tQzDob9Cne1WhfrcdmBAUfdo2xyXda6g8fBNx8Wkdkh_ZZ1CWENNt2lFD8lHiQTp11RzdVGyBmi23lgZlGU8Xef82XYhb98NcaFawxjn81o68aAeD9ccUvbk2HrrQmvGucwV2L5TgpQjglqrWT_59HqdmdAZAfU40wx_9vVYbYOc_T52dwICpNzPJuQSxxMgWeFkl3XQendnsd_PY9peUUV8mGN',
+    fabric: 'ترکیب کرپ حریر و ژاکارد با رنگ سرمه‌ای ذغالی',
+    fit: 'ریزش بلند و خوش‌فرم بدون ایجاد حجم اضافی',
+    sizes: ['سایز ۱ (۳۶-۴۰)', 'سایز ۲ (۴۲-۴۶)', 'سایز ۳ (۴۸-۵۲)'],
+    care: 'بخاردهی عمودی و نگهداری روی آویز عریض',
+  },
+  {
+    id: 'simple-black-chador',
+    title: 'چادر مشکی ساده',
+    category: 'چادر و پوشش',
+    priceLabel: '۱,۸۹۰,۰۰۰ تومان',
+    description: 'پارچه سبک و ضد چروک با رنگ مشکی عمیق و ریزش طبیعی.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCGiDARulbIJg0WSStA-l1E6-WBlCwyptMODJ4wWKi9V1Ra79AoAYul-M6k3B4pFDxbQRdJlyXWTobFRaBwPggX7SIRCmcCZJyV_4431SqN7n9AoVdipRR88thXUxOzE1SQ0Zc5gUVT9LX3mvHUz7QykvGiBN0yvGBYyHh7Slimx3vH3Gs9SGfaPOzv1SDdNXfkSrazxHVaGcLHv0TO08OcKXNtaqLtAIcjEOUJP1OM',
+    fabric: 'کن کن سبک ضد پرز با ثبات رنگ مشکی عمیق',
+    fit: 'الگوی استاندارد و متعادل برای استفاده طولانی‌مدت',
+    sizes: ['۱۵۵', '۱۶۰', '۱۶۵', '۱۷۰', '۱۷۵'],
+    care: 'شست‌وشوی ملایم بدون سفیدکننده و خشک کردن در سایه',
+  },
+  {
+    id: 'minimal-women-manto',
+    title: 'مانتو مینیمال زنانه',
+    category: 'پوشاک زنانه',
+    priceLabel: '۲,۱۵۰,۰۰۰ تومان',
+    description: 'طراحی مدرن با خطوط ساده و تن‌خور راحت برای استایل کژوال شهری.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuD1pn3xeiCLvO1Nc9DJJ3aXN366h_cFbYpy57l0iwVJjRb5T1JUuTXukOsTXZRZcqomn5fHibNMgFci4I1cMi9OdCo1kwKiVjWMQj0TYuV5IW0zOmG27XjbLR0NuY6LaACXfn2NCiyavNUEV5BQCXV5M7FSkmAXMNhqS_wVd6eCizjj6CLUIjTF2n1aw3QjILG30BCnCEvmMA9K_fmpf00TDVOkAa8QVY48CoOs62Tb',
+    fabric: 'لینن کتان ترکیب‌شده با تنفس بالا و بافت شیک',
+    fit: 'راسته و مدرن با یقه ساختاریافته مینیمال',
+    sizes: ['۳۶-۳۸', '۴۰-۴۲', '۴۴-۴۶'],
+    care: 'اتوکشی با دمای ملایم و شست‌وشوی سرد',
+  },
+  {
+    id: 'daily-modal-shawl',
+    title: 'شال ساده روزمره',
+    category: 'شال و روسری',
+    priceLabel: '۴۸۰,۰۰۰ تومان',
+    description: 'جنس نخ مودال لطیف و تنفس‌پذیر، بدون سر خوردن و مناسب استفاده روزانه.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBiBZ8fqoxD-9G37ZTfvEsNw-ADc28e0b7kPg8iWc3SJwgNI9ccLK9i0IrdB56snDapOIGKDo2FVzT5luq-kiCjDeMighkZZvFiPkSrboeIVugvw4ETP8PRHSMtTIMzb6fs-bKK2fEY3M9ZRJ80LrLr2bXp4Hwg1X5ucDMGYRMl-_7r5DJ2LB4CXnDtfFXAyluwAhd9wQSIBz_mFapAs1mCqnUxSKF9u7L1ZI8xY95M',
+    fabric: 'نخ مودال ترک سبک با بافت مات و بدون پرز',
+    fit: 'ابعاد استاندارد ۲۰۰ × ۷۵ سانتی‌متر',
+    sizes: ['تک سایز (۲۰۰×۷۵)'],
+    care: 'شست‌وشوی دستی با آب سرد و شامپو لباس لطیف',
+  },
+  {
+    id: 'modern-mens-manto',
+    title: 'مانتو مردانه مدرن',
+    category: 'پوشاک مردانه',
+    priceLabel: '۲,۸۵۰,۰۰۰ تومان',
+    description: 'کت بلند مردانه با برش دقیق و استایل مینیمال برای فصول خنک.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAVWTNjru0p7knx1Wpu7dk2RpsNLxR_1UQfQ6_RPhsZw5ux_fMuPxFxwEaIDrxOkldujFWlvBiQQ0M0ChXadeRQ3pNGi4h6vqKwUs9rVrFYme2ndVA6z6AFEcaqy3eMHHBJAWaBxZAPCifiYKBqwH8xJ3VFQFnxfEREDajrPwXnwfFVhMy7psNKrwzsKyxPDfiZVZDqcKl6cQjKxRnVc0PUWrXK7dX_THVYG_82FuCs',
+    fabric: 'پارچه کشمیر ترکیبی ذغالی با ایستایی دقیق',
+    fit: 'برش راسته معماری با آستر داخلی تنفس‌پذیر',
+    sizes: ['M', 'L', 'XL', 'XXL'],
+    care: 'خشک‌شویی برای ماندگاری فرم سرشانه‌ها',
+  },
+  {
+    id: 'special-formal-abaya',
+    title: 'عبایه مجلسی خاص',
+    category: 'مانتو عربی',
+    priceLabel: '۳,۶۰۰,۰۰۰ تومان',
+    description: 'طراحی خاص با جزئیات ظریف سرآستین و پارچه ابریشمی درجه‌یک.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCAxMe1iZ_gW1MQr37xSMJhTMxP4tvQMusS9dL2PhXvewgzaA-kYRbyFs0bmnnjx7aowQL8-OhBHTHC5Zdc5dqoHeQZAADnKgy4ahG3aXXpGZAFC3CJ-oJSg99Ghq53syToBEtgGbKsyhFKsNVbYsxZLpRJK-1OuuUg6q_-BtArFSj4BeEzr-JMhiiINWUWWzYRNqlfOZ_K4XAIl52fshOlNafbGy5WgN3oEtTD1G7u',
+    fabric: 'ابریشم مصنوعی درجه‌یک با گلدوزی ظریف سرآستین',
+    fit: 'برش کلوش متعادل با حرکت روان پارچه',
+    sizes: ['سایز ۱ (۳۶-۴۰)', 'سایز ۲ (۴۲-۴۶)', 'سایز ۳ (۴۸-۵۲)'],
+    care: 'خشک‌شویی یا شست‌وشوی بسیار ملایم از پشت کار',
+  },
+  {
+    id: 'casual-mens-set',
+    title: 'ست پوشاک کژوال',
+    category: 'پوشاک مردانه',
+    priceLabel: '۱,۹۵۰,۰۰۰ تومان',
+    description: 'ست راحت و خوش‌فرم از الیاف طبیعی، مناسب استایل روزمره و سفر.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuBrANP8eCeuB9sX_rXT7oztO79x9zWWkbGkOZwngzb7Eqd2QKiLI54Lj6NOvaUITribDxgQ1GfqKpOUWRcrR5Z1yAOsT5YtavwO0DymzR0SrDP4MHl60AyuGqfUz6GQMM0juq9MB27cuC0qoVEEBbQ3U4NAgRIj0pGzk0NPTEDv4dmu9c5oG9Fk6ZpVmCxvEAImIRTcz4UZ3nmoxSOKqZixbGljwdgUQa-L5KDdYWhz',
+    fabric: 'پنبه خالص تنفس‌پذیر با بافت لطیف طوسی روشن',
+    fit: 'ریلکس فیت راحت برای استفاده روزمره و سفر',
+    sizes: ['M', 'L', 'XL', 'XXL'],
+    care: 'شست‌وشو با ماشین در دمای ۳۰ درجه سانتی‌گراد',
+  },
+  {
+    id: 'patterned-silk-shawl',
+    title: 'شال طرح‌دار',
+    category: 'شال و روسری',
+    priceLabel: '۶۲۰,۰۰۰ تومان',
+    description: 'طرح هندسی مدرن با چاپ باکیفیت و بافت نرم ابریشم‌مانند.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuAByWnNkMkh4d223A4v4evOwh1oX_GTAsAr0yo0_R-jWcTOym6s6CQqgUG8YWsuzjqiBNxoBW-jatMptq-vn-eP_WLaQ2Z0Qz5LaTwCBY3Spg2uWfuTCuZ6N43DiLNc3FSkH9jBOhs7SK5Vbc2lkm340aBYV83CRojabzhdAT6yeKL7rDtjeThiNaT8jqoUVOtdslAB27s6h7k4fgYrGCR0VmT93vbkwno7ICV77TSp',
+    fabric: 'ترکیب ابریشم و مودال با چاپ دیجیتال دقیق',
+    fit: 'ابعاد استاندارد ۱۹۵ × ۷۲ سانتی‌متر با لبه‌های دست‌دوز',
+    sizes: ['تک سایز (۱۹۵×۷۲)'],
+    care: 'شست‌وشوی دستی سرد و اتوکشی از پشت پارچه',
+  },
+  {
+    id: 'arabic-chador',
+    title: 'چادر عربی',
+    category: 'چادر و پوشش',
+    priceLabel: '۲,۲۹۰,۰۰۰ تومان',
+    description: 'چادر عربی اصیل با طراحی آزاد و راحت، دوخته شده از پارچه درجه یک.',
+    imageUrl:
+      'https://lh3.googleusercontent.com/aida-public/AB6AXuCeMElZkDPAKW-XmMfUZpGF52WXATkI-CuQI57woDCNMGU7h-UpGsweAH7i9POJDJ3cITf__jbuyAP5aWkaZ8VxAoV4WXFbYs-7of_oqBpX17aqQddOz8ESBOyO00umLCIic7iYqWTooCKR8WqoMFqPOMqKLToGwELgtyk3vpydTy58kQm3pf2x7Avq4ADUQPzXyxhyC3amGvh_4avFUoVvY26XdmEcN7GruUKRwkXC',
+    fabric: 'ندا مشکی اصیل با بافت نرم، خنک و ایستایی عالی',
+    fit: 'برش آزاد عربی با آستین‌های روان و پوشش کامل',
+    sizes: ['۱۵۵', '۱۶۰', '۱۶۵', '۱۷۰', '۱۷۵'],
+    care: 'شست‌وشو با آب سرد و مواد شوینده ملایم',
+  },
+];
+
+</script>
+    <script>
+/* ==========================================================================
+   آیرا استایل (Ayra Style) — Vanilla JS Interactions
+   Zero frameworks, zero build step — works directly on GitHub Pages.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var products = window.AYRA_PRODUCTS || [];
+  var config = window.AYRA_CONFIG || {
+    telegramUrl: 'https://t.me/AyraStyle_bot',
+    telegramHandle: '@AyraStyle_bot',
+    categories: [],
+  };
+
+  function findProduct(id) {
+    for (var i = 0; i < products.length; i++) {
+      if (products[i].id === id) return products[i];
+    }
+    return null;
+  }
+
+  function escapeHtml(text) {
+    return String(text || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  /* 1. Sticky Header Scroll Depth */
+  var header = document.querySelector('.site-header');
+  if (header) {
+    var onScroll = function () {
+      if (window.scrollY > 12) {
+        header.classList.add('is-scrolled');
+      } else {
+        header.classList.remove('is-scrolled');
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* 2. Mobile Navigation Drawer */
+  var mobileToggle = document.getElementById('mobile-menu-btn');
+  var mobileDrawer = document.getElementById('mobile-drawer');
+  if (mobileToggle && mobileDrawer) {
+    mobileToggle.addEventListener('click', function () {
+      var isOpen = mobileDrawer.classList.toggle('is-open');
+      mobileToggle.setAttribute('aria-expanded', String(isOpen));
+      var openIcon = mobileToggle.querySelector('.icon-menu');
+      var closeIcon = mobileToggle.querySelector('.icon-close');
+      if (openIcon && closeIcon) {
+        openIcon.style.display = isOpen ? 'none' : 'block';
+        closeIcon.style.display = isOpen ? 'block' : 'none';
+      }
+    });
+  }
+
+  /* 3. Scroll Reveal Animations */
+  var reveals = document.querySelectorAll('.reveal');
+  if (reveals.length > 0) {
+    var reduceMotion =
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+      reveals.forEach(function (el) {
+        el.classList.add('is-visible');
+      });
+    } else {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+      );
+      reveals.forEach(function (el) {
+        observer.observe(el);
+      });
+    }
+  }
+
+  /* 4. Image Error Fallback */
+  document.addEventListener(
+    'error',
+    function (event) {
+      var target = event.target;
+      if (target && target.tagName === 'IMG' && !target.dataset.fallbackApplied) {
+        target.dataset.fallbackApplied = 'true';
+        var parent = target.parentNode;
+        if (!parent) return;
+        var label = target.getAttribute('alt') || 'آیرا استایل';
+        var box = document.createElement('div');
+        box.className = 'img-fallback';
+        box.setAttribute('role', 'img');
+        box.setAttribute('aria-label', label);
+        box.innerHTML = '<span>' + escapeHtml(label) + '</span>';
+        target.style.display = 'none';
+        parent.appendChild(box);
+      }
+    },
+    true
+  );
+
+  /* 5. Product Detail Modal */
+  var productModalBackdrop = document.getElementById('product-modal-backdrop');
+  var activeSize = '';
+
+  function openProductModal(productId) {
+    var product = findProduct(productId);
+    if (!product || !productModalBackdrop) return;
+
+    activeSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : '';
+
+    var imgEl = productModalBackdrop.querySelector('[data-modal-image]');
+    var catEl = productModalBackdrop.querySelector('[data-modal-category]');
+    var titleEl = productModalBackdrop.querySelector('[data-modal-title]');
+    var priceEl = productModalBackdrop.querySelector('[data-modal-price]');
+    var descEl = productModalBackdrop.querySelector('[data-modal-desc]');
+    var fabricEl = productModalBackdrop.querySelector('[data-modal-fabric]');
+    var fitEl = productModalBackdrop.querySelector('[data-modal-fit]');
+    var careEl = productModalBackdrop.querySelector('[data-modal-care]');
+    var sizesEl = productModalBackdrop.querySelector('[data-modal-sizes]');
+    var selectedNoteEl = productModalBackdrop.querySelector('[data-modal-selected-size]');
+    var sizeGuideBox = productModalBackdrop.querySelector('[data-size-guide-box]');
+
+    if (imgEl) {
+      imgEl.style.display = 'block';
+      imgEl.removeAttribute('data-fallback-applied');
+      var oldFallback = imgEl.parentNode.querySelector('.img-fallback');
+      if (oldFallback) oldFallback.remove();
+      imgEl.src = product.imageUrl;
+      imgEl.alt = product.title;
+    }
+    if (catEl) catEl.textContent = product.category;
+    if (titleEl) titleEl.textContent = product.title;
+    if (priceEl) priceEl.textContent = product.priceLabel;
+    if (descEl) descEl.textContent = product.description;
+    if (fabricEl) fabricEl.textContent = product.fabric;
+    if (fitEl) fitEl.textContent = product.fit;
+    if (careEl) careEl.textContent = product.care;
+    if (selectedNoteEl) selectedNoteEl.textContent = activeSize;
+    if (sizeGuideBox) sizeGuideBox.classList.remove('is-open');
+
+    if (sizesEl) {
+      sizesEl.innerHTML = '';
+      (product.sizes || []).forEach(function (size, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'size-btn' + (idx === 0 ? ' is-active' : '');
+        btn.textContent = size;
+        btn.addEventListener('click', function () {
+          activeSize = size;
+          sizesEl.querySelectorAll('.size-btn').forEach(function (b) {
+            b.classList.remove('is-active');
+          });
+          btn.classList.add('is-active');
+          if (selectedNoteEl) selectedNoteEl.textContent = activeSize;
+        });
+        sizesEl.appendChild(btn);
+      });
+    }
+
+    productModalBackdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeProductModal() {
+    if (!productModalBackdrop) return;
+    productModalBackdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  if (productModalBackdrop) {
+    productModalBackdrop.addEventListener('click', function (e) {
+      if (e.target === productModalBackdrop) closeProductModal();
+    });
+
+    var closeBtn = productModalBackdrop.querySelector('[data-close-product-modal]');
+    if (closeBtn) closeBtn.addEventListener('click', closeProductModal);
+
+    var guideToggle = productModalBackdrop.querySelector('[data-size-guide-toggle]');
+    var guideBox = productModalBackdrop.querySelector('[data-size-guide-box]');
+    if (guideToggle && guideBox) {
+      guideToggle.addEventListener('click', function () {
+        guideBox.classList.toggle('is-open');
+      });
+    }
+  }
+
+  /* Bind all [data-open-product] clicks */
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-open-product]');
+    if (trigger) {
+      e.preventDefault();
+      var id = trigger.getAttribute('data-open-product');
+      if (id) openProductModal(id);
+    }
+  });
+
+  /* 6. Live Search Modal (all pages + Ctrl/Cmd+K) */
+  var searchBackdrop = document.getElementById('search-modal-backdrop');
+  var searchInput = document.getElementById('global-search-input');
+  var searchResults = document.getElementById('global-search-results');
+
+  function renderSearchResults(query) {
+    if (!searchResults) return;
+    var q = (query || '').trim().toLowerCase();
+    var matches = !q
+      ? products.slice(0, 6)
+      : products.filter(function (item) {
+          return (
+            item.title.toLowerCase().indexOf(q) !== -1 ||
+            item.category.toLowerCase().indexOf(q) !== -1 ||
+            item.description.toLowerCase().indexOf(q) !== -1 ||
+            item.fabric.toLowerCase().indexOf(q) !== -1
+          );
+        });
+
+    if (matches.length === 0) {
+      searchResults.innerHTML =
+        '<div class="search-empty">نتیجه‌ای برای «' + escapeHtml(query) + '» پیدا نشد.</div>';
+      return;
+    }
+
+    searchResults.innerHTML = matches
+      .map(function (item) {
+        return (
+          '<button type="button" class="search-result-item" data-search-pick="' +
+          escapeHtml(item.id) +
+          '">' +
+          '<div class="search-thumb"><img src="' +
+          escapeHtml(item.imageUrl) +
+          '" alt="' +
+          escapeHtml(item.title) +
+          '" referrerpolicy="no-referrer" loading="lazy" /></div>' +
+          '<div class="search-result-info">' +
+          '<span class="product-cat">' +
+          escapeHtml(item.category) +
+          '</span>' +
+          '<span class="search-result-title">' +
+          escapeHtml(item.title) +
+          '</span>' +
+          '<span class="search-result-price tabular-nums">' +
+          escapeHtml(item.priceLabel) +
+          '</span>' +
+          '</div>' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--color-on-surface-variant);flex-shrink:0"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>' +
+          '</button>'
+        );
+      })
+      .join('');
+  }
+
+  function openSearchModal() {
+    if (!searchBackdrop) return;
+    if (searchInput) searchInput.value = '';
+    renderSearchResults('');
+    searchBackdrop.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () {
+      if (searchInput) searchInput.focus();
+    }, 50);
+  }
+
+  function closeSearchModal() {
+    if (!searchBackdrop) return;
+    searchBackdrop.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('[data-open-search]').forEach(function (btn) {
+    btn.addEventListener('click', openSearchModal);
+  });
+
+  if (searchBackdrop) {
+    searchBackdrop.addEventListener('click', function (e) {
+      if (e.target === searchBackdrop) closeSearchModal();
+    });
+    var closeSearchBtn = searchBackdrop.querySelector('[data-close-search]');
+    if (closeSearchBtn) closeSearchBtn.addEventListener('click', closeSearchModal);
+  }
+
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      renderSearchResults(searchInput.value);
+    });
+  }
+
+  if (searchResults) {
+    searchResults.addEventListener('click', function (e) {
+      var pick = e.target.closest('[data-search-pick]');
+      if (pick) {
+        var id = pick.getAttribute('data-search-pick');
+        closeSearchModal();
+        openProductModal(id);
+      }
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeSearchModal();
+      closeProductModal();
+    } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearchModal();
+    }
+  });
+
+  /* 7. Products Page — Category Filtering & URL ?category= Sync */
+  var filterButtons = document.querySelectorAll('.filter-btn[data-category]');
+  var productCards = document.querySelectorAll('.product-card[data-category]');
+  var emptyState = document.getElementById('products-empty-state');
+
+  function applyCategoryFilter(selectedCategory, updateUrl) {
+    if (filterButtons.length === 0) return;
+
+    var matchedCount = 0;
+    filterButtons.forEach(function (btn) {
+      var isActive = btn.getAttribute('data-category') === selectedCategory;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', String(isActive));
+    });
+
+    productCards.forEach(function (card) {
+      var cardCategory = card.getAttribute('data-category');
+      var show =
+        selectedCategory === 'همه محصولات' || cardCategory === selectedCategory;
+      card.style.display = show ? 'flex' : 'none';
+      if (show) matchedCount++;
+    });
+
+    if (emptyState) {
+      emptyState.style.display = matchedCount === 0 ? 'block' : 'none';
+    }
+
+    if (updateUrl && window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      if (selectedCategory === 'همه محصولات') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', selectedCategory);
+      }
+      window.history.replaceState(null, '', url.toString());
+    }
+  }
+
+  if (filterButtons.length > 0) {
+    filterButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        applyCategoryFilter(btn.getAttribute('data-category'), true);
+      });
+    });
+
+    var resetBtn = document.getElementById('reset-category-filter');
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        applyCategoryFilter('همه محصولات', true);
+      });
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var initialCategory = params.get('category');
+    if (
+      initialCategory &&
+      config.categories.indexOf(initialCategory) !== -1
+    ) {
+      applyCategoryFilter(initialCategory, false);
+    }
+  }
+
+  /* 8. Contact Page — Form Confirmation & Handle Copy */
+  var contactForm = document.getElementById('contact-form');
+  var formConfirmation = document.getElementById('form-confirmation');
+  if (contactForm && formConfirmation) {
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var value = function (name) {
+        return contactForm.elements.namedItem(name).value.trim();
+      };
+      var text =
+        'نام: ' + value('full-name') + '\n' +
+        'شماره تماس: ' + value('phone') + '\n' +
+        'موضوع: ' + value('subject') + '\n\n' +
+        value('message');
+      var status = formConfirmation.querySelector('[data-form-status]');
+      var show = function (message) {
+        status.textContent = message;
+        formConfirmation.classList.add('is-visible');
+      };
+      var failed = function () {
+        show('کپی خودکار انجام نشد. متن پیام را کپی کنید و در تلگرام بفرستید.');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          show('پیام کپی شد اما هنوز ارسال نشده است. آن را در تلگرام جای‌گذاری و ارسال کنید.');
+        }, failed);
+      } else {
+        failed();
+      }
+    });
+  }
+
+  var copyHandleBtn = document.getElementById('copy-telegram-handle');
+  if (copyHandleBtn) {
+    copyHandleBtn.addEventListener('click', function () {
+      var copyIcon = copyHandleBtn.querySelector('.icon-copy');
+      var checkIcon = copyHandleBtn.querySelector('.icon-check');
+
+      var showSuccess = function () {
+        if (copyIcon && checkIcon) {
+          copyIcon.style.display = 'none';
+          checkIcon.style.display = 'block';
+          setTimeout(function () {
+            copyIcon.style.display = 'block';
+            checkIcon.style.display = 'none';
+          }, 2000);
+        }
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(config.telegramHandle)
+          .then(showSuccess)
+          .catch(function () {});
+      }
+    });
+  }
+
+  /* 9. Contact Page — FAQ Accordion */
+  var faqTriggers = document.querySelectorAll('.faq-trigger');
+  faqTriggers.forEach(function (trigger) {
+    trigger.addEventListener('click', function () {
+      var item = trigger.closest('.faq-item');
+      if (!item) return;
+      var willOpen = !item.classList.contains('is-open');
+      item.classList.toggle('is-open', willOpen);
+      trigger.setAttribute('aria-expanded', String(willOpen));
+    });
+  });
+})();
+
+</script>
+  </body>
+</html>
